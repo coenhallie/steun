@@ -9,12 +9,18 @@ import io.github.jan.supabase.realtime.realtime
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import io.github.jan.supabase.functions.functions
 
 class MessageService {
     private val db = SupabaseProvider.client.postgrest
     private val realtime = SupabaseProvider.client.realtime
+    private val functions = SupabaseProvider.client.functions
 
     private val realtimeJson = Json {
         ignoreUnknownKeys = true
@@ -30,9 +36,24 @@ class MessageService {
             content = content,
             messageType = messageType,
         )
-        return db.from("messages")
+        val sent = db.from("messages")
             .insert(message) { select() }
             .decodeSingle<Message>()
+
+        // Fire-and-forget push notification to recipient
+        CoroutineScope(Dispatchers.Default).launch {
+            try {
+                functions.invoke("notify-message", buildJsonObject {
+                    put("chat_type", chatType)
+                    put("chat_id", chatId)
+                    put("message_content", content)
+                })
+            } catch (_: Exception) {
+                // Push notification is best-effort — don't fail the message send
+            }
+        }
+
+        return sent
     }
 
     suspend fun getMessages(chatType: String, chatId: String, limit: Int = 50, offset: Int = 0): List<Message> {

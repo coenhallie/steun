@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 
 sealed class NavigationEvent {
     data class OpenSosChat(val chatId: String, val otherUsername: String) : NavigationEvent()
+    data class OpenChat(val chatType: String, val chatId: String, val otherUsername: String) : NavigationEvent()
     data object OpenSosFinding : NavigationEvent()
 }
 
@@ -16,6 +17,10 @@ object NavigationEvents {
 
     fun emitOpenSosChat(chatId: String, otherUsername: String) {
         _events.tryEmit(NavigationEvent.OpenSosChat(chatId, otherUsername))
+    }
+
+    fun emitOpenChat(chatType: String, chatId: String, otherUsername: String) {
+        _events.tryEmit(NavigationEvent.OpenChat(chatType, chatId, otherUsername))
     }
 
     fun emitOpenSosFinding() {

@@ -48,6 +48,15 @@ class HomeRootScreen : Screen {
                             ),
                         )
                     }
+                    is NavigationEvent.OpenChat -> {
+                        navigator.push(
+                            ChatScreen(
+                                chatId = event.chatId,
+                                chatType = event.chatType,
+                                otherUsername = event.otherUsername,
+                            ),
+                        )
+                    }
                 }
             }
         }
