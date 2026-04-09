@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connecting... | GambleChat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#2c4e36",
+                        "secondary-fixed": "#d7e7d7",
+                        "primary-fixed-dim": "#aad0b1",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#c5eccc",
+                        "secondary": "#546256",
+                        "primary": "#43664d",
+                        "primary-container": "#84a98c",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf9f5",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-surface": "#1a1c1a",
+                        "inverse-primary": "#aad0b1",
+                        "on-tertiary-fixed-variant": "#723520",
+                        "on-tertiary-fixed": "#390c00",
+                        "inverse-surface": "#2f312e",
+                        "secondary-container": "#d7e7d7",
+                        "on-secondary-container": "#5a685c",
+                        "outline-variant": "#c2c8c0",
+                        "on-surface-variant": "#424842",
+                        "error-container": "#ffdad6",
+                        "surface": "#faf9f5",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#727972",
+                        "surface-container-highest": "#e2e3df",
+                        "error": "#ba1a1a",
+                        "background": "#faf9f5",
+                        "surface-container-low": "#f4f4f0",
+                        "surface-dim": "#dadad6",
+                        "surface-container": "#eeeeea",
+                        "tertiary-fixed-dim": "#ffb59c",
+                        "tertiary": "#8f4c35",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3c4a3f",
+                        "on-secondary-fixed": "#121e15",
+                        "on-background": "#1a1c1a",
+                        "surface-container-high": "#e8e8e4",
+                        "surface-tint": "#43664d",
+                        "secondary-fixed-dim": "#bbcbbc",
+                        "on-primary-fixed": "#00210e",
+                        "surface-variant": "#e2e3df",
+                        "on-tertiary-container": "#5e2612",
+                        "tertiary-container": "#dd8c71",
+                        "inverse-on-surface": "#f1f1ed",
+                        "on-primary-container": "#1c3e27"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .spinner-ring {
+            border-top-color: transparent;
+            border-left-color: transparent;
+            border-right-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-tertiary-container selection:text-on-tertiary-container min-h-screen flex flex-col">
+<header class="bg-[#FAF9F5] flex justify-between items-center px-6 py-4 w-full docked full-width top-0">
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#43664D] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<span class="font-manrope font-light tracking-tight text-xl font-normal text-[#43664D]">GambleChat</span>
+</div>
+<div class="h-10 w-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="Close-up professional portrait of a calm person with soft natural lighting and a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW4b8DoKZUKxVyUlMnTbjUsQ6bbkE69Cv27GWfQf4Id3kQJX_1eXxyTUG5Xtkn2FVGnkT6tKyhU_vcYfhGmu1suTx8-zVuBehvkHnRdpkxTa6jEdkgm2ceIS-aRJePHzY9QtdhzZZCJdByR0cYYenolRQp90fgzDZrZnXjulNR_LV0Qh_xn5SNOUglMZdVNI5KKw647JSPU6zb6IKnGzee-BAwTg51T36mNl77nrhkx3qdX5hE-qJ3RO1TsSwLgldkeTT1Ad2YXUA"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-8 relative overflow-hidden">
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-container blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-tertiary-container blur-[120px] rounded-full"></div>
+</div>
+<div class="z-10 text-center max-w-md w-full">
+<div class="mb-16 relative flex justify-center items-center">
+<div class="absolute w-32 h-32 rounded-lg border-2 border-tertiary/20 animate-pulse"></div>
+<div class="w-20 h-20 rounded-lg border-4 border-tertiary spinner-ring animate-spin flex items-center justify-center"></div>
+<div class="absolute text-tertiary">
+<span class="material-symbols-outlined text-4xl" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<h1 class="font-headline text-[2rem] leading-tight font-light tracking-tight text-on-surface mb-4">
+                Connecting you with someone who cares...
+            </h1>
+<p class="font-body text-lg font-normal text-on-surface-variant/70 mb-12">
+                Hold tight, help is on the way.
+            </p>
+<div class="bg-surface-container-low rounded-xl p-8 text-left relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="format_quote">format_quote</span>
+</div>
+<p class="text-primary italic font-light leading-relaxed mb-4 relative z-10">
+                    "Courage is not the absence of fear, but the triumph over it."
+                </p>
+<div class="flex items-center gap-3">
+<div class="h-px w-8 bg-outline-variant"></div>
+<span class="font-label text-xs uppercase tracking-widest text-outline">Sanctuary Note</span>
+</div>
+</div>
+</div>
+<div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-4xl px-4">
+<div class="bg-surface-container p-6 rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="shield_with_heart">shield_with_heart</span>
+<div>
+<h3 class="font-label text-sm font-semibold text-on-surface mb-1">Safe Space</h3>
+<p class="text-xs text-on-surface-variant font-light">Encrypted and anonymous connection for your peace of mind.</p>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="support_agent">support_agent</span>
+<div>
+<h3 class="font-label text-sm font-semibold text-on-surface mb-1">Expert Care</h3>
+<p class="text-xs text-on-surface-variant font-light">Our responders are trained in empathy and support.</p>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+<div>
+<h3 class="font-label text-sm font-semibold text-on-surface mb-1">Swift Action</h3>
+<p class="text-xs text-on-surface-variant font-light">Average connection time is under 45 seconds.</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto px-6 py-12 flex flex-col items-center">
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-outline mb-6">In an immediate life-threatening emergency, please call your local emergency services.</p>
+<button class="px-8 py-3 bg-surface-container-highest text-on-surface-variant font-medium rounded-lg hover:opacity-80 transition-opacity active:scale-95 duration-200">
+            Cancel Request
+        </button>
+<div class="mt-8 pt-4 border-t border-outline/5 flex flex-col items-center gap-1 opacity-40">
+<div class="font-label text-[8px] uppercase tracking-[0.3em] text-outline flex gap-4">
+<span>Font: <span class="font-bold">Manrope</span></span>
+<span>System: <span class="font-bold">Haven Sage Refined</span></span>
+</div>
+</div></footer>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#FAF9F5]/70 backdrop-blur-xl border-t border-[#43664D]/10 shadow-[0_-4px_20px_rgba(67,102,77,0.05)] rounded-t-2xl md:hidden">
+<a class="flex flex-col items-center justify-center text-stone-400 p-2 hover:text-[#84A98C] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-manrope font-medium text-[10px] uppercase tracking-widest">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 p-2 hover:text-[#84A98C] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-manrope font-medium text-[10px] uppercase tracking-widest">Chats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 p-2 hover:text-[#84A98C] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-manrope font-medium text-[10px] uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>

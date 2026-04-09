@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#2c4e36",
+                    "secondary-fixed": "#d7e7d7",
+                    "primary-fixed-dim": "#aad0b1",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#c5eccc",
+                    "secondary": "#546256",
+                    "primary": "#43664d",
+                    "primary-container": "#84a98c",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#faf9f5",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-surface": "#1a1c1a",
+                    "inverse-primary": "#aad0b1",
+                    "on-tertiary-fixed-variant": "#723520",
+                    "on-tertiary-fixed": "#390c00",
+                    "inverse-surface": "#2f312e",
+                    "secondary-container": "#d7e7d7",
+                    "on-secondary-container": "#5a685c",
+                    "outline-variant": "#c2c8c0",
+                    "on-surface-variant": "#424842",
+                    "error-container": "#ffdad6",
+                    "surface": "#faf9f5",
+                    "on-surface": "#1a1c1a",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#727972",
+                    "surface-container-highest": "#e2e3df",
+                    "error": "#ba1a1a",
+                    "background": "#faf9f5",
+                    "surface-container-low": "#f4f4f0",
+                    "surface-dim": "#dadad6",
+                    "surface-container": "#eeeeea",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "tertiary": "#8f4c35",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3c4a3f",
+                    "on-secondary-fixed": "#121e15",
+                    "on-background": "#1a1c1a",
+                    "surface-container-high": "#e8e8e4",
+                    "surface-tint": "#43664d",
+                    "secondary-fixed-dim": "#bbcbbc",
+                    "on-primary-fixed": "#00210e",
+                    "surface-variant": "#e2e3df",
+                    "on-tertiary-container": "#5e2612",
+                    "tertiary-container": "#dd8c71",
+                    "inverse-on-surface": "#f1f1ed",
+                    "on-primary-container": "#1c3e27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1.0rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #FAF9F5;
+            color: #1A1C1A;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface min-h-screen flex flex-col items-center justify-center overflow-x-hidden">
+<!-- TopAppBar suppressed as per "The Destination Rule" - this is a Welcome/Onboarding screen -->
+<main class="relative w-full max-w-5xl px-6 py-12 flex flex-col items-center text-center">
+<!-- Background Editorial Element -->
+<div class="absolute inset-0 -z-10 opacity-20 pointer-events-none">
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary-container blur-[100px] rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-tertiary-container blur-[120px] rounded-full"></div>
+</div>
+<!-- Brand Identity -->
+<header class="mb-16 flex flex-col items-center">
+<div class="mb-6 w-16 h-16 bg-surface-container flex items-center justify-center rounded-lg shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="diversity_1">diversity_1</span>
+</div>
+<span class="font-headline text-xl font-normal tracking-tight text-primary">GambleChat</span>
+</header>
+<!-- Main Hero Section -->
+<section class="max-w-2xl space-y-12">
+<div class="space-y-6">
+<h1 class="font-headline text-[2.5rem] md:text-5xl leading-tight font-light tracking-tight text-on-surface">
+                    You've already taken the <br class="hidden md:block"/>
+<span class="italic text-primary">brave step.</span>
+</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant leading-relaxed max-w-lg mx-auto opacity-90">
+                    A caring community of people who truly understand. Reach out anytime — no judgement, just support.
+                </p>
+</div>
+<!-- Visual Anchor -->
+<div class="relative w-full aspect-[21/9] rounded-xl overflow-hidden shadow-sm bg-surface-container-low group">
+<img alt="Community gathering" class="w-full h-full object-cover grayscale-[20%] opacity-80 group-hover:opacity-100 transition-opacity duration-700" data-alt="Soft focused interior of a minimalist sunlit atelier with warm wooden textures and organic paper lanterns hanging from the ceiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKYPqAVZXFmjjnUOSMO3f3l56PW3liGBfimWHaGclSOwt77x01-gir7RhspFbi3o9WYeSA64L10HpDRO6at7IEXVb6z8hnx_JA8ANLS1VCW7eFQU3GBBdg9TG57V5E2R2UjMCu_lqnj1TxJQ5rNRmWafWI7PrerIm3xtIGqJahVoqERa9FWa9e2ZKegueZ4MkmoTn59GHORrQmMwY3y1Er0HAKAdF1UQ3RXvA1PN4Y1W1Ca0266Rai55WzWQm58CHOQjDlFRjmU5g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface/40 to-transparent"></div>
+</div>
+<!-- Primary Action -->
+<div class="pt-8 flex flex-col items-center gap-6">
+<button class="group relative px-12 py-4 bg-primary text-on-primary rounded-lg font-medium overflow-hidden transition-all duration-300 active:scale-95 shadow-sm">
+<span class="relative z-10">Get Started</span>
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</button>
+<div class="flex items-center gap-2 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-sm" data-icon="lock_open">lock_open</span>
+<span class="font-label text-xs uppercase tracking-widest font-medium">Safe • Private • Anonymous</span>
+</div>
+</div>
+</section>
+<!-- Layout Tension Element (Asymmetric Editorial Detail) -->
+<aside class="hidden lg:block absolute left-12 top-1/2 -translate-y-1/2 w-px h-64 bg-gradient-to-b from-transparent via-outline-variant/30 to-transparent"></aside>
+<aside class="hidden lg:block absolute right-12 top-1/3 w-48 text-left opacity-30">
+<p class="font-body text-[10px] leading-tight uppercase tracking-widest text-on-surface-variant">
+                Healing is not linear. <br/>
+                We walk beside you <br/>
+                every step of the way.
+            </p>
+</aside>
+<footer class="mt-12 flex items-center justify-center gap-4 opacity-30 select-none">
+<div class="flex items-center gap-1.5">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-medium">Font: Manrope</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-outline-variant/30"></div>
+<div class="flex items-center gap-1.5">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-medium">System: Haven Sage Refined</span>
+</div>
+</footer></main>
+<!-- Contextual SOS Floating Action (Subtle but present) -->
+<div class="fixed bottom-10 right-6 md:right-12 z-40">
+<button class="bg-tertiary text-on-tertiary px-6 py-3 rounded-lg flex items-center gap-3 shadow-lg hover:opacity-90 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-xl" data-icon="emergency_share" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency_share</span>
+<span class="font-label text-sm font-medium tracking-wide">I need help now</span>
+<div class="absolute inset-0 rounded-lg border-2 border-tertiary-container/30 scale-100 group-hover:scale-110 transition-transform duration-500 opacity-0 group-hover:opacity-100"></div>
+</button>
+</div>
+<!-- No bottom nav as per "The Destination Rule" -->
+</body></html>

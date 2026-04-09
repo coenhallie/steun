@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GambleChat - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#2c4e36",
+                    "secondary-fixed": "#d7e7d7",
+                    "primary-fixed-dim": "#aad0b1",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#c5eccc",
+                    "secondary": "#546256",
+                    "primary": "#43664d",
+                    "primary-container": "#84a98c",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#faf9f5",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-surface": "#1a1c1a",
+                    "inverse-primary": "#aad0b1",
+                    "on-tertiary-fixed-variant": "#723520",
+                    "on-tertiary-fixed": "#390c00",
+                    "inverse-surface": "#2f312e",
+                    "secondary-container": "#d7e7d7",
+                    "on-secondary-container": "#5a685c",
+                    "outline-variant": "#c2c8c0",
+                    "on-surface-variant": "#424842",
+                    "error-container": "#ffdad6",
+                    "surface": "#faf9f5",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#727972",
+                    "surface-container-highest": "#e2e3df",
+                    "error": "#ba1a1a",
+                    "background": "#faf9f5",
+                    "surface-container-low": "#f4f4f0",
+                    "surface-dim": "#dadad6",
+                    "surface-container": "#eeeeea",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "tertiary": "#8f4c35",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3c4a3f",
+                    "on-secondary-fixed": "#121e15",
+                    "on-background": "#1a1c1a",
+                    "surface-container-high": "#e8e8e4",
+                    "surface-tint": "#43664d",
+                    "secondary-fixed-dim": "#bbcbbc",
+                    "on-primary-fixed": "#00210e",
+                    "surface-variant": "#e2e3df",
+                    "on-tertiary-container": "#5e2612",
+                    "tertiary-container": "#dd8c71",
+                    "inverse-on-surface": "#f1f1ed",
+                    "on-primary-container": "#1c3e27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope", "sans-serif"],
+                    "body": ["Manrope", "sans-serif"],
+                    "label": ["Manrope", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top Navigation Anchor -->
+<header class="bg-[#FAF9F5] dark:bg-stone-950 flex justify-between items-center px-6 py-4 w-full sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<button class="text-[#43664D] dark:text-[#84A98C] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-normal text-[#43664D] dark:text-[#84A98C] font-manrope font-light tracking-tight">GambleChat</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/15">
+<img alt="user profile picture" class="w-full h-auto" data-alt="Portrait of a calm individual with soft natural lighting and a minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIjWTrQT-viB7srYWaqRVS43uysEquFlbe0cONkuTinGm-BVKcMG6i3Fi5DrajAnGvQ0L0YL6LGuM8Nn768D0mfyUSndAtOS4IpdI831UAWfND1MQU_wW5MyjSvKDPFn_rFx4Z8a0TKhhvebSbYaAXYeLawQWXMIBB8mDtqwvUM-y6TQFFeLSP677crPFoIfTd6acYdJxbIhH8hyiUgTI7s77-zCK5apO3_NL5qP9Ws6IevezpHz-X9-xBSx6TuLmBptKw-1lzfp0"/>
+</div>
+</header>
+<main class="px-6 max-w-4xl mx-auto pt-8">
+<!-- Hero Editorial Greeting -->
+<section class="mb-12">
+<h2 class="text-[3.5rem] font-light leading-tight tracking-tight text-on-surface mb-2">Good evening.</h2>
+<p class="text-lg font-light text-on-surface-variant opacity-70">How are you feeling right now?</p>
+</section>
+<!-- Urgent Action Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<!-- SOS Button Block -->
+<button class="bg-tertiary text-on-tertiary rounded-lg p-8 flex flex-col items-start text-left transition-all hover:brightness-110 active:scale-[0.98] relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:scale-110 transition-transform"></div>
+<span class="material-symbols-outlined mb-6 text-3xl" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="text-2xl font-light mb-1">SOS Support</span>
+<span class="text-xs font-medium uppercase tracking-[0.15em] opacity-80">Immediate Intervention</span>
+</button>
+<!-- Talk to Someone Block -->
+<button class="bg-surface-container rounded-lg p-8 flex flex-col items-start text-left transition-all hover:bg-surface-container-high active:scale-[0.98]">
+<span class="material-symbols-outlined mb-6 text-3xl text-primary" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-2xl font-light text-on-surface mb-1">Talk to Someone</span>
+<span class="text-xs font-medium uppercase tracking-[0.15em] text-primary opacity-80">Connect with a peer</span>
+</button>
+</section>
+<!-- Editorial Content Blocks (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Motivational Quote (Sage Card) -->
+<div class="md:col-span-2 bg-primary-container/20 rounded-xl p-10 flex flex-col justify-center relative overflow-hidden">
+<div class="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+<span class="material-symbols-outlined text-primary/30 mb-6 text-4xl" data-icon="format_quote">format_quote</span>
+<p class="text-2xl font-light leading-relaxed text-on-primary-container italic mb-6">
+                    "Recovery is not for people who need it, it's for people who want it. Every small step forward is a victory today."
+                </p>
+<div class="flex items-center gap-3">
+<div class="h-px w-8 bg-primary/30"></div>
+<span class="text-sm font-medium tracking-wide text-primary">Daily Reflection</span>
+</div>
+</div>
+<!-- Resource Card -->
+<div class="bg-surface-container-highest rounded-xl p-8 flex flex-col h-full">
+<span class="material-symbols-outlined text-tertiary mb-6" data-icon="clinical_notes">clinical_notes</span>
+<h3 class="text-xl font-light mb-4">Crisis Resources</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-8">Access 24/7 helplines and professional guidance curated for your journey.</p>
+<a class="mt-auto flex items-center gap-2 text-primary font-medium text-sm group" href="#">
+                    View Resources
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Stats/Mood Tracker Card -->
+<div class="bg-surface-container-low rounded-xl p-8 flex items-center gap-6 md:col-span-3">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<h4 class="text-lg font-light">Your progress is showing</h4>
+<p class="text-sm text-on-surface-variant">You've reached out 4 times this week. Keep the momentum going.</p>
+</div>
+<button class="ml-auto bg-primary text-on-primary px-6 py-2 rounded-lg text-sm font-medium hover:brightness-110">
+                    Track Mood
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<div class="flex justify-center items-center gap-4 py-4 mb-24 opacity-30 select-none pointer-events-none">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-medium uppercase tracking-[0.2em] text-on-surface-variant">System</span>
+<span class="text-[10px] font-light text-on-surface-variant">Haven Sage Refined</span>
+</div>
+<div class="h-3 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-medium uppercase tracking-[0.2em] text-on-surface-variant">Typeface</span>
+<span class="text-[10px] font-light text-on-surface-variant">Manrope</span>
+</div>
+</div><nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#FAF9F5]/70 dark:bg-stone-950/70 backdrop-blur-xl border-t border-[#43664D]/10 shadow-[0_-4px_20px_rgba(67,102,77,0.05)] rounded-t-2xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#EEEEEA] dark:bg-stone-800 text-[#43664D] dark:text-[#84A98C] rounded-xl px-4 py-2 active:scale-90 duration-150 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-manrope font-medium text-[10px] uppercase tracking-widest mt-1">Home</span>
+</a>
+<!-- Chats -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-[#84A98C] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-manrope font-medium text-[10px] uppercase tracking-widest mt-1">Chats</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-[#84A98C] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope font-medium text-[10px] uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+<!-- Decorative Gradient Mesh Background Element -->
+<div class="fixed top-0 right-0 -z-10 w-[500px] h-[500px] pointer-events-none opacity-20">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/30 to-transparent blur-[120px] rounded-full"></div>
+</div>
+<div class="fixed bottom-0 left-0 -z-10 w-[400px] h-[400px] pointer-events-none opacity-10">
+<div class="absolute inset-0 bg-gradient-to-tr from-tertiary/20 to-transparent blur-[100px] rounded-full"></div>
+</div>
+</body></html>

@@ -1,0 +1,171 @@
+package com.gamblechat.ui.screens.chat.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.gamblechat.data.model.Message
+import com.gamblechat.ui.localization.LocalStrings
+import com.gamblechat.ui.theme.SurfaceContainerLow
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+
+@Composable
+fun MessageBubble(
+    message: Message,
+    isOwnMessage: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = if (isOwnMessage) Alignment.End else Alignment.Start,
+    ) {
+        if (message.messageType == "phone_contact") {
+            PhoneContactCard(
+                phoneNumber = message.content,
+                isOwnMessage = isOwnMessage,
+            )
+        } else {
+            TextMessageBubble(
+                content = message.content,
+                isOwnMessage = isOwnMessage,
+            )
+        }
+
+        // Timestamp
+        message.createdAt?.let { instant ->
+            val localTime = instant.toLocalDateTime(TimeZone.currentSystemDefault())
+            val timeStr = "${localTime.hour.toString().padStart(2, '0')}:${localTime.minute.toString().padStart(2, '0')} AM"
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = timeStr,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TextMessageBubble(
+    content: String,
+    isOwnMessage: Boolean,
+) {
+    Box(
+        modifier = Modifier
+            .widthIn(max = 300.dp)
+            .clip(
+                RoundedCornerShape(
+                    topStart = 20.dp,
+                    topEnd = 20.dp,
+                    bottomStart = if (isOwnMessage) 20.dp else 4.dp,
+                    bottomEnd = if (isOwnMessage) 4.dp else 20.dp,
+                )
+            )
+            .background(
+                if (isOwnMessage)
+                    MaterialTheme.colorScheme.primary
+                else
+                    SurfaceContainerLow
+            )
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+    ) {
+        Text(
+            text = content,
+            color = if (isOwnMessage)
+                MaterialTheme.colorScheme.onPrimary
+            else
+                MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+    }
+}
+
+@Composable
+private fun PhoneContactCard(
+    phoneNumber: String,
+    isOwnMessage: Boolean,
+) {
+    val uriHandler = LocalUriHandler.current
+    val bgColor = if (isOwnMessage)
+        MaterialTheme.colorScheme.primaryContainer
+    else
+        SurfaceContainerLow
+    val contentColor = if (isOwnMessage)
+        MaterialTheme.colorScheme.onPrimaryContainer
+    else
+        MaterialTheme.colorScheme.onSurface
+
+    Box(
+        modifier = Modifier
+            .widthIn(max = 260.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(bgColor)
+            .clickable {
+                val cleaned = phoneNumber.filter { it.isDigit() || it == '+' }
+                uriHandler.openUri("tel:$cleaned")
+            }
+            .padding(16.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(contentColor.copy(alpha = 0.1f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Default.Phone,
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Column {
+                Text(
+                    text = LocalStrings.current.bubblePhoneNumber,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = contentColor.copy(alpha = 0.6f),
+                )
+                Text(
+                    text = phoneNumber,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = contentColor,
+                )
+                Text(
+                    text = LocalStrings.current.bubbleTapToCall,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = contentColor.copy(alpha = 0.4f),
+                )
+            }
+        }
+    }
+}
