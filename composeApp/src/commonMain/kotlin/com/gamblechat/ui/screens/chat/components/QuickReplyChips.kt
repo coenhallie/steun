@@ -13,24 +13,26 @@ import com.gamblechat.ui.localization.LocalStrings
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuickReplyChips(
+    customTags: List<String>,
     onReplySelected: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalStrings.current
-    val quickReplies = listOf(
+    val defaultReplies = listOf(
         strings.quickReply1,
         strings.quickReply2,
         strings.quickReply3,
         strings.quickReply4,
         strings.quickReply5,
     )
+    val allReplies = customTags + defaultReplies
 
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        quickReplies.forEach { reply ->
+        allReplies.forEach { reply ->
             AssistChip(
                 onClick = { onReplySelected(reply) },
                 label = { Text(reply) },

@@ -201,9 +201,11 @@ class ChatScreen(
                 }
             }
 
-            // Quick replies for SOS helper only (not the person who requested SOS)
-            if (chatType == "sos" && !isSosSender && state.messages.isEmpty() && !state.isLoading) {
+            // Quick replies for SOS helper — show until they've sent their first message
+            val helperHasSent = state.messages.any { it.senderId == state.currentUserId }
+            if (chatType == "sos" && !isSosSender && !helperHasSent && !state.isLoading) {
                 QuickReplyChips(
+                    customTags = state.customQuickTags,
                     onReplySelected = { reply ->
                         inputText = reply
                     },

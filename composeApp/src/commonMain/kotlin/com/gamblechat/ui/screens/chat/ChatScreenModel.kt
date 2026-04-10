@@ -19,6 +19,7 @@ data class ChatState(
     val messages: List<Message> = emptyList(),
     val currentUserId: String = "",
     val userPhoneNumber: String? = null,
+    val customQuickTags: List<String> = emptyList(),
     val isLoading: Boolean = false,
     val isLoadingMore: Boolean = false,
     val isSending: Boolean = false,
@@ -47,11 +48,14 @@ class ChatScreenModel(
         // Signal that history has been loaded so realtime can safely append
         val historyLoaded = CompletableDeferred<Unit>()
 
-        // Load user phone number
+        // Load user profile (phone number + custom quick tags)
         screenModelScope.launch {
             try {
                 val profile = userRepository.getProfile(userId)
-                _state.value = _state.value.copy(userPhoneNumber = profile?.phoneNumber)
+                _state.value = _state.value.copy(
+                    userPhoneNumber = profile?.phoneNumber,
+                    customQuickTags = profile?.customQuickTags ?: emptyList(),
+                )
             } catch (_: Exception) {}
         }
 
