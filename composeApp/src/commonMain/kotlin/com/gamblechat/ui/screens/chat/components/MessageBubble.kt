@@ -21,11 +21,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.ui.unit.dp
 import com.gamblechat.data.model.Message
 import com.gamblechat.ui.localization.LocalStrings
@@ -69,11 +76,46 @@ fun MessageBubble(
     }
 }
 
+private val phoneRegex = Regex(
+    """(\+?\d[\d\s\-().]{6,}\d)"""
+)
+
 @Composable
 private fun TextMessageBubble(
     content: String,
     isOwnMessage: Boolean,
 ) {
+    val uriHandler = LocalUriHandler.current
+    val textColor = if (isOwnMessage)
+        MaterialTheme.colorScheme.onPrimary
+    else
+        MaterialTheme.colorScheme.onSurface
+    val linkColor = if (isOwnMessage)
+        MaterialTheme.colorScheme.onPrimary
+    else
+        MaterialTheme.colorScheme.primary
+    val style = MaterialTheme.typography.bodyLarge
+
+    val annotatedText = remember(content, linkColor) {
+        buildAnnotatedString {
+            val matches = phoneRegex.findAll(content).toList()
+            var lastIndex = 0
+            for (match in matches) {
+                append(content.substring(lastIndex, match.range.first))
+                val phone = match.value
+                pushStringAnnotation(tag = "phone", annotation = phone)
+                withStyle(SpanStyle(textDecoration = TextDecoration.Underline, color = linkColor)) {
+                    append(phone)
+                }
+                pop()
+                lastIndex = match.range.last + 1
+            }
+            if (lastIndex < content.length) {
+                append(content.substring(lastIndex))
+            }
+        }
+    }
+
     Box(
         modifier = Modifier
             .widthIn(max = 300.dp)
@@ -93,13 +135,16 @@ private fun TextMessageBubble(
             )
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
-        Text(
-            text = content,
-            color = if (isOwnMessage)
-                MaterialTheme.colorScheme.onPrimary
-            else
-                MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.bodyLarge,
+        ClickableText(
+            text = annotatedText,
+            style = style.copy(color = textColor),
+            onClick = { offset ->
+                annotatedText.getStringAnnotations(tag = "phone", start = offset, end = offset)
+                    .firstOrNull()?.let { annotation ->
+                        val cleaned = annotation.item.filter { it.isDigit() || it == '+' }
+                        uriHandler.openUri("tel:$cleaned")
+                    }
+            },
         )
     }
 }

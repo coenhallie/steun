@@ -271,17 +271,24 @@ fun ProfileScreen() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            val isEditingSos = state.isEditingSosMessage
             Text(
-                text = if (state.isEditingSosMessage) strings.profileDone else strings.profileManage,
+                text = if (isEditingSos) strings.profileDone else strings.profileManage,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.clickable {
-                    if (state.isEditingSosMessage) {
-                        screenModel.saveSosMessage()
-                    } else {
-                        screenModel.toggleEditSosMessage()
+                color = if (isEditingSos) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        if (isEditingSos) MaterialTheme.colorScheme.primary else SurfaceContainerLow,
+                    )
+                    .clickable {
+                        if (isEditingSos) {
+                            screenModel.saveSosMessage()
+                        } else {
+                            screenModel.toggleEditSosMessage()
+                        }
                     }
-                },
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
             )
         }
 
@@ -362,11 +369,18 @@ fun ProfileScreen() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            val isEditingTags = state.isEditingQuickTags
             Text(
-                text = if (state.isEditingQuickTags) strings.profileDone else strings.profileManage,
+                text = if (isEditingTags) strings.profileDone else strings.profileManage,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.clickable { screenModel.toggleEditQuickTags() },
+                color = if (isEditingTags) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        if (isEditingTags) MaterialTheme.colorScheme.primary else SurfaceContainerLow,
+                    )
+                    .clickable { screenModel.toggleEditQuickTags() }
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
             )
         }
 
