@@ -16,4 +16,5 @@ data class User(
     @SerialName("created_at") val createdAt: Instant? = null,
     @SerialName("custom_quick_tags") val customQuickTags: List<String> = emptyList(),
     @SerialName("phone_number") val phoneNumber: String? = null,
+    @SerialName("sos_default_message") val sosDefaultMessage: String? = null,
 )

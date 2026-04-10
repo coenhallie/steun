@@ -98,7 +98,7 @@ fun HomeScreen() {
             onClick = {
                 navigator.push(
                     SosFindingScreen(
-                        message = "I need support right now",
+                        message = currentUser?.sosDefaultMessage ?: strings.sosDefaultMessage,
                         quickTag = null,
                     ),
                 )

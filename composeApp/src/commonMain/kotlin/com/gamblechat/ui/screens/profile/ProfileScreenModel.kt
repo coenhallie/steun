@@ -23,6 +23,9 @@ data class ProfileState(
     val isEditingPhone: Boolean = false,
     val editingPhoneText: String = "",
     val isSavingPhone: Boolean = false,
+    val isEditingSosMessage: Boolean = false,
+    val editingSosMessageText: String = "",
+    val isSavingSosMessage: Boolean = false,
     val isUploadingAvatar: Boolean = false,
 )
 
@@ -142,6 +145,40 @@ class ProfileScreenModel(
                 _state.value = _state.value.copy(
                     isSavingPhone = false,
                     error = e.message ?: "Failed to save phone number",
+                )
+            }
+        }
+    }
+
+    // SOS default message
+    fun toggleEditSosMessage() {
+        _state.value = _state.value.copy(
+            isEditingSosMessage = !_state.value.isEditingSosMessage,
+            editingSosMessageText = _state.value.user?.sosDefaultMessage ?: "",
+        )
+    }
+
+    fun updateEditingSosMessageText(text: String) {
+        _state.value = _state.value.copy(editingSosMessageText = text)
+    }
+
+    fun saveSosMessage() {
+        val userId = authRepository.getCurrentUserId() ?: return
+        val message = _state.value.editingSosMessageText.trim().ifBlank { null }
+
+        _state.value = _state.value.copy(isSavingSosMessage = true)
+        screenModelScope.launch {
+            try {
+                userRepository.updateSosDefaultMessage(userId, message)
+                _state.value = _state.value.copy(
+                    user = _state.value.user?.copy(sosDefaultMessage = message),
+                    isSavingSosMessage = false,
+                    isEditingSosMessage = false,
+                )
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    isSavingSosMessage = false,
+                    error = e.message ?: "Failed to save SOS message",
                 )
             }
         }

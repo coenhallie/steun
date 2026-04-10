@@ -70,4 +70,10 @@ class UserService {
         }) { filter { eq("id", userId) } }
     }
 
+    suspend fun updateSosDefaultMessage(userId: String, message: String?) {
+        db.from("users").update({
+            set("sos_default_message", message)
+        }) { filter { eq("id", userId) } }
+    }
+
 }

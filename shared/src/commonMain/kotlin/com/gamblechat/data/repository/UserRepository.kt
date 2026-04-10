@@ -37,6 +37,10 @@ class UserRepository(
         userService.updatePhoneNumber(userId, phoneNumber)
     }
 
+    suspend fun updateSosDefaultMessage(userId: String, message: String?) {
+        userService.updateSosDefaultMessage(userId, message)
+    }
+
     suspend fun uploadAvatar(userId: String, imageBytes: ByteArray): String {
         val url = avatarService.uploadAvatar(userId, imageBytes)
         userService.updateProfile(userId, username = null, avatarUrl = url, timezone = null)

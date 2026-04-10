@@ -253,6 +253,97 @@ fun ProfileScreen() {
 
         Spacer(modifier = Modifier.height(32.dp))
 
+        // SOS Default Message section
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = strings.profileSosMessage,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = strings.profileSosMessageDesc,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                text = if (state.isEditingSosMessage) strings.profileDone else strings.profileManage,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickable {
+                    if (state.isEditingSosMessage) {
+                        screenModel.saveSosMessage()
+                    } else {
+                        screenModel.toggleEditSosMessage()
+                    }
+                },
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        if (state.isEditingSosMessage) {
+            BasicTextField(
+                value = state.editingSosMessageText,
+                onValueChange = { screenModel.updateEditingSosMessageText(it) },
+                singleLine = false,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                ),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                decorationBox = { innerTextField ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(SurfaceContainerHigh)
+                            .padding(16.dp),
+                    ) {
+                        if (state.editingSosMessageText.isEmpty()) {
+                            Text(
+                                text = strings.profileSosMessagePlaceholder,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                            )
+                        }
+                        innerTextField()
+                    }
+                },
+            )
+        } else {
+            val savedMessage = user?.sosDefaultMessage
+            if (savedMessage != null) {
+                Text(
+                    text = savedMessage,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(SurfaceContainerLow)
+                        .padding(16.dp),
+                )
+            } else {
+                Text(
+                    text = strings.profileSosMessagePlaceholder,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(SurfaceContainerLow)
+                        .padding(16.dp),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
         // Custom Quick Tags section
         Row(
             modifier = Modifier.fillMaxWidth(),

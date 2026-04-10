@@ -112,6 +112,7 @@ data class AppStrings(
     val sosNoHelpersTitle: String,
     val sosNoHelpersMessage: String,
     val sosGoBack: String,
+    val sosDefaultMessage: String,
 
     // Welcome
     val welcomeHelpNow: String,
@@ -183,6 +184,11 @@ data class AppStrings(
     // Language toggle
     val profileLanguage: String,
     val profileLanguageDesc: String,
+
+    // SOS Message
+    val profileSosMessage: String,
+    val profileSosMessageDesc: String,
+    val profileSosMessagePlaceholder: String,
 
     // Crisis Resources Screen
     val crisisScreenTitle: String,
@@ -292,6 +298,7 @@ val NlStrings = AppStrings(
     sosNoHelpersTitle = "Er is op dit moment\nniemand beschikbaar",
     sosNoHelpersMessage = "Probeer het zo opnieuw —\ner is altijd iemand voor je.",
     sosGoBack = "Ga terug",
+    sosDefaultMessage = "Ik heb nu ondersteuning nodig",
 
     // Welcome
     welcomeHelpNow = "Ik heb nu hulp nodig",
@@ -363,6 +370,11 @@ val NlStrings = AppStrings(
     // Language toggle
     profileLanguage = "Taal",
     profileLanguageDesc = "Wissel tussen Nederlands en Engels",
+
+    // SOS Message
+    profileSosMessage = "SOS Bericht",
+    profileSosMessageDesc = "Dit bericht wordt automatisch verzonden als je op SOS drukt",
+    profileSosMessagePlaceholder = "Bijv. Bel me alsjeblieft op +31 6 1234 5678",
 
     // Crisis Resources Screen
     crisisScreenTitle = "Hulpbronnen",
@@ -472,6 +484,7 @@ val EnStrings = AppStrings(
     sosNoHelpersTitle = "Nobody's available\nright now",
     sosNoHelpersMessage = "Try again in a little while —\nthere's always someone here for you.",
     sosGoBack = "Go back",
+    sosDefaultMessage = "I need support right now",
 
     // Welcome
     welcomeHelpNow = "I need help now",
@@ -543,6 +556,11 @@ val EnStrings = AppStrings(
     // Language toggle
     profileLanguage = "Language",
     profileLanguageDesc = "Switch between Dutch and English",
+
+    // SOS Message
+    profileSosMessage = "SOS Message",
+    profileSosMessageDesc = "This message is automatically sent when you press SOS",
+    profileSosMessagePlaceholder = "E.g. Please call me at +31 6 1234 5678",
 
     // Crisis Resources Screen
     crisisScreenTitle = "Resources",
