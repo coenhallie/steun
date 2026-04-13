@@ -13,7 +13,7 @@
 ### Task 1: Fix realtime channel leak in MessageService
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/MessageService.kt:53-69`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/MessageService.kt:53-69`
 
 **What:** `subscribeToMessages` creates a Supabase realtime channel and never cleans it up. Convert to `callbackFlow` with `awaitClose` so the channel is unsubscribed when the collecting coroutine is cancelled.
 
@@ -57,8 +57,8 @@ suspend fun subscribeToMessages(chatType: String, chatId: String): Flow<Message>
 ### Task 2: Add batch markAsRead to MessageService and ChatRepository
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/MessageService.kt` — add `markAsReadBatch`
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/repository/ChatRepository.kt` — add `markAsReadBatch`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/MessageService.kt` — add `markAsReadBatch`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/repository/ChatRepository.kt` — add `markAsReadBatch`
 
 **What:** Add a method that marks multiple messages as read in a single query using Supabase's `isIn` filter.
 
@@ -86,7 +86,7 @@ suspend fun markAsReadBatch(messageIds: List<String>) {
 ### Task 3: Add localId to Message for optimistic matching
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/model/Message.kt` — add `@Transient` localId field
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/model/Message.kt` — add `@Transient` localId field
 
 **What:** Add a transient (non-serialized) `localId` field so optimistic messages can be matched by UUID instead of by content string.
 
@@ -109,7 +109,7 @@ data class Message(
 ### Task 4: Fix ChatScreenModel — optimistic matching, batch markAsRead, pagination
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatScreenModel.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatScreenModel.kt`
 
 **What:**
 - Use `localId` (UUID) for optimistic message matching instead of content string
@@ -120,14 +120,14 @@ data class Message(
 **Full replacement of ChatScreenModel:**
 
 ```kotlin
-package com.gamblechat.ui.screens.chat
+package com.steun.ui.screens.chat
 
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
-import com.gamblechat.data.model.Message
-import com.gamblechat.data.repository.AuthRepository
-import com.gamblechat.data.repository.ChatRepository
-import com.gamblechat.domain.usecase.SendMessageUseCase
+import com.steun.data.model.Message
+import com.steun.data.repository.AuthRepository
+import com.steun.data.repository.ChatRepository
+import com.steun.domain.usecase.SendMessageUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -267,8 +267,8 @@ class ChatScreenModel(
 ### Task 5: Add pagination parameters to ChatRepository.getMessages
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/MessageService.kt:34-45` — add offset param
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/repository/ChatRepository.kt:39-41` — add limit/offset params
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/MessageService.kt:34-45` — add offset param
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/repository/ChatRepository.kt:39-41` — add limit/offset params
 
 **MessageService change** — add `offset` parameter to `getMessages`:
 
@@ -300,7 +300,7 @@ suspend fun getMessages(chatType: String, chatId: String, limit: Int = 50, offse
 ### Task 6: Add load-more trigger in ChatScreen UI
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatScreen.kt`
 
 **What:** Detect when user scrolls to the top of the LazyColumn and trigger `loadOlderMessages`. Show a small loading indicator at the top when loading.
 
@@ -336,7 +336,7 @@ if (state.isLoadingMore) {
 ### Task 7: Parallelize ChatListScreenModel queries
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatListScreenModel.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatListScreenModel.kt`
 
 **What:** Instead of sequential N+1 loops, fetch SOS sessions, helper chats, and random chats in parallel. Then collect all needed user IDs, batch-fetch profiles in parallel, and only fetch last message per chat (not all messages).
 
@@ -386,7 +386,7 @@ Uses `async`/`awaitAll` to parallelize:
 ### Task 8: Fix updateLastSeen infinite loop in App.kt
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/App.kt:48-68`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/App.kt:48-68`
 
 **What:** Replace the `LaunchedEffect(sessionStatus)` that contains the `while(true)` with a stable `LaunchedEffect(Unit)` that collects `sessionStatus` internally. This ensures only one heartbeat coroutine ever runs, and it reacts to auth changes without restarting.
 
@@ -429,7 +429,7 @@ LaunchedEffect(Unit) {
 ### Task 9: Fix hardcoded "Member since" in ProfileScreen
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt:105-109`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt:105-109`
 
 **What:** Replace the hardcoded "Member since March 2026" with a formatted date from `user.createdAt`.
 
@@ -452,7 +452,7 @@ Text(
 ### Task 10: Disable empty click handlers in ProfileScreen
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt:276-278`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt:276-278`
 
 **What:** Add "(Coming soon)" suffix and disable the buttons so users aren't clicking non-functional controls. Update ProfileMenuItem to support `enabled` parameter.
 

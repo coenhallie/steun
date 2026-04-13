@@ -10,6 +10,7 @@ import com.steun.data.remote.RandomChatService
 import com.steun.data.remote.SosService
 import com.steun.data.remote.UserService
 import com.steun.data.repository.AuthRepository
+import com.steun.ui.badge.UnreadBadgeManager
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -44,16 +45,31 @@ class ChatListScreenModel(
     private val messageService: MessageService,
     private val userService: UserService,
     private val hiddenChatService: HiddenChatService,
+    private val unreadBadgeManager: UnreadBadgeManager,
 ) : ScreenModel {
 
     private val _state = MutableStateFlow(ChatListState())
     val state: StateFlow<ChatListState> = _state.asStateFlow()
     private var reloadJob: Job? = null
+    private val seenMessageIds = mutableSetOf<String>()
 
     init {
         loadCurrentUser()
         loadChats()
         subscribeToMessages()
+    }
+
+    private fun updateBadge() {
+        unreadBadgeManager.update(_state.value.chats.sumOf { it.unreadCount })
+    }
+
+    fun markChatAsRead(chatId: String, chatType: String) {
+        val current = _state.value.chats
+        val updated = current.map {
+            if (it.chatId == chatId && it.chatType == chatType) it.copy(unreadCount = 0) else it
+        }
+        _state.value = _state.value.copy(chats = updated)
+        updateBadge()
     }
 
     private fun subscribeToMessages() {
@@ -68,16 +84,19 @@ class ChatListScreenModel(
 
                 if (matchingChat != null) {
                     val isFromOther = message.senderId != userId
+                    val msgId = message.id
+                    val isNewMessage = msgId != null && seenMessageIds.add(msgId)
                     val updatedChat = matchingChat.copy(
                         lastMessage = message.content,
                         lastMessageAt = message.createdAt,
-                        unreadCount = if (isFromOther) matchingChat.unreadCount + 1 else matchingChat.unreadCount,
+                        unreadCount = if (isFromOther && isNewMessage) matchingChat.unreadCount + 1 else matchingChat.unreadCount,
                     )
                     val updatedChats = currentChats.map {
                         if (it.chatId == matchingChat.chatId && it.chatType == matchingChat.chatType) updatedChat else it
                     }.sortedByDescending { it.lastMessageAt }
 
                     _state.value = _state.value.copy(chats = updatedChats)
+                    updateBadge()
                 } else {
                     // New chat we don't know about yet — debounce reload to avoid storm
                     reloadJob?.cancel()
@@ -223,6 +242,7 @@ class ChatListScreenModel(
                     chats = chatItems.sortedByDescending { it.lastMessageAt },
                     isLoading = false,
                 )
+                updateBadge()
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     isLoading = false,
@@ -238,6 +258,7 @@ class ChatListScreenModel(
             chats = _state.value.chats.filter { it.chatId != item.chatId || it.chatType != item.chatType },
             deletedChat = item,
         )
+        updateBadge()
         screenModelScope.launch {
             try {
                 // Close the chat for both sides (other person sees "ended" state)
@@ -263,6 +284,7 @@ class ChatListScreenModel(
             chats = (_state.value.chats + item).sortedByDescending { it.lastMessageAt },
             deletedChat = null,
         )
+        updateBadge()
         screenModelScope.launch {
             try {
                 // Reopen the chat

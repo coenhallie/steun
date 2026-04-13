@@ -99,6 +99,48 @@ serve(async (req) => {
       );
     }
 
+    // Send push notification to matched user
+    const { data: initiatorProfile } = await supabase
+      .from("users")
+      .select("username")
+      .eq("id", user.id)
+      .single();
+
+    const initiatorName = initiatorProfile?.username || "Someone";
+
+    const oneSignalAppId = Deno.env.get("ONESIGNAL_APP_ID");
+    const oneSignalApiKey = Deno.env.get("ONESIGNAL_API_KEY");
+
+    if (oneSignalAppId && oneSignalApiKey) {
+      try {
+        await fetch("https://onesignal.com/api/v1/notifications", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Basic ${oneSignalApiKey}`,
+          },
+          body: JSON.stringify({
+            app_id: oneSignalAppId,
+            include_aliases: { external_id: [matchedUserId] },
+            target_channel: "push",
+            headings: { en: "New chat request" },
+            contents: { en: `${initiatorName} wants to chat with you` },
+            data: {
+              type: "chat_message",
+              chat_type: "random",
+              chat_id: chat.id,
+              other_username: initiatorName,
+            },
+            android_group: `chat_${chat.id}`,
+            thread_id: `chat_${chat.id}`,
+            collapse_id: `match_${chat.id}_${matchedUserId}`,
+          }),
+        });
+      } catch (err) {
+        console.error(`Push notification failed for ${matchedUserId}:`, err);
+      }
+    }
+
     return new Response(
       JSON.stringify({
         chatId: chat.id,

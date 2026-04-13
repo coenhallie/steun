@@ -13,18 +13,18 @@
 ### Task 1: Configure Auth plugin for OAuth callbacks
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/SupabaseProvider.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/SupabaseProvider.kt`
 
 **Step 1: Add scheme and host to Auth plugin config**
 
 ```kotlin
 install(Auth) {
-    scheme = "gamblechat"
+    scheme = "steun"
     host = "login-callback"
 }
 ```
 
-This tells Supabase which redirect URL to use after OAuth: `gamblechat://login-callback`.
+This tells Supabase which redirect URL to use after OAuth: `steun://login-callback`.
 
 **Step 2: Verify it compiles**
 
@@ -34,7 +34,7 @@ Expected: BUILD SUCCESSFUL
 **Step 3: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/remote/SupabaseProvider.kt
+git add shared/src/commonMain/kotlin/com/steun/data/remote/SupabaseProvider.kt
 git commit -m "feat: configure Auth plugin with OAuth callback scheme"
 ```
 
@@ -44,7 +44,7 @@ git commit -m "feat: configure Auth plugin with OAuth callback scheme"
 
 **Files:**
 - Modify: `composeApp/src/androidMain/AndroidManifest.xml`
-- Modify: `composeApp/src/androidMain/kotlin/com/gamblechat/MainActivity.kt`
+- Modify: `composeApp/src/androidMain/kotlin/com/steun/MainActivity.kt`
 
 **Step 1: Add deep link intent-filter to AndroidManifest.xml**
 
@@ -55,7 +55,7 @@ Add to the `<activity>` element, after the existing LAUNCHER intent-filter:
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
     <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="gamblechat" android:host="login-callback" />
+    <data android:scheme="steun" android:host="login-callback" />
 </intent-filter>
 ```
 
@@ -64,7 +64,7 @@ Add to the `<activity>` element, after the existing LAUNCHER intent-filter:
 Import `SupabaseProvider` and `handleDeeplinks`:
 
 ```kotlin
-import com.gamblechat.data.remote.SupabaseProvider
+import com.steun.data.remote.SupabaseProvider
 import io.github.jan.supabase.auth.handleDeeplinks
 ```
 
@@ -100,7 +100,7 @@ Expected: BUILD SUCCESSFUL
 **Step 4: Commit**
 
 ```bash
-git add composeApp/src/androidMain/AndroidManifest.xml composeApp/src/androidMain/kotlin/com/gamblechat/MainActivity.kt
+git add composeApp/src/androidMain/AndroidManifest.xml composeApp/src/androidMain/kotlin/com/steun/MainActivity.kt
 git commit -m "feat: add Android deep link handling for OAuth callback"
 ```
 
@@ -113,13 +113,13 @@ git commit -m "feat: add Android deep link handling for OAuth callback"
 
 **Step 1: Handle auth callback in handleDeepLink**
 
-The `gamblechat` URL scheme is already registered in Info.plist. Update the `handleDeepLink` function to pass auth callbacks to Supabase:
+The `zelos` URL scheme is already registered in Info.plist. Update the `handleDeepLink` function to pass auth callbacks to Supabase:
 
 ```swift
 import Shared
 
 private func handleDeepLink(_ url: URL) {
-    guard url.scheme == "gamblechat" else { return }
+    guard url.scheme == "steun" else { return }
 
     switch url.host {
     case "login-callback":
@@ -148,9 +148,9 @@ git commit -m "feat: add iOS auth callback deep link handler"
 ### Task 4: Ensure profile exists after OAuth sign-in
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/AuthService.kt`
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/repository/AuthRepository.kt`
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/App.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/AuthService.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/repository/AuthRepository.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/App.kt`
 
 **Step 1: Add getOAuthMetadata to AuthService**
 
@@ -212,9 +212,9 @@ Expected: BUILD SUCCESSFUL
 **Step 5: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/remote/AuthService.kt \
-        shared/src/commonMain/kotlin/com/gamblechat/data/repository/AuthRepository.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/App.kt
+git add shared/src/commonMain/kotlin/com/steun/data/remote/AuthService.kt \
+        shared/src/commonMain/kotlin/com/steun/data/repository/AuthRepository.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/App.kt
 git commit -m "feat: ensure user profile exists after OAuth sign-in"
 ```
 
@@ -223,7 +223,7 @@ git commit -m "feat: ensure user profile exists after OAuth sign-in"
 ### Task 5: Add localization strings
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/localization/Localization.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/localization/Localization.kt`
 
 **Step 1: Add string fields to the data class**
 
@@ -263,7 +263,7 @@ Expected: BUILD SUCCESSFUL
 **Step 5: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/localization/Localization.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/localization/Localization.kt
 git commit -m "feat: add Google sign-in localization strings"
 ```
 
@@ -272,7 +272,7 @@ git commit -m "feat: add Google sign-in localization strings"
 ### Task 6: Add AuthService.signInWithGoogle
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/AuthService.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/AuthService.kt`
 
 **Step 1: Add signInWithGoogle method**
 
@@ -304,8 +304,8 @@ Expected: BUILD SUCCESSFUL
 **Step 4: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/remote/AuthService.kt \
-        shared/src/commonMain/kotlin/com/gamblechat/data/repository/AuthRepository.kt
+git add shared/src/commonMain/kotlin/com/steun/data/remote/AuthService.kt \
+        shared/src/commonMain/kotlin/com/steun/data/repository/AuthRepository.kt
 git commit -m "feat: add signInWithGoogle to auth layer"
 ```
 
@@ -314,7 +314,7 @@ git commit -m "feat: add signInWithGoogle to auth layer"
 ### Task 7: Add Google button to AuthScreen
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/onboarding/AuthScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/onboarding/AuthScreen.kt`
 
 **Step 1: Add the divider and Google button after the primary CTA**
 
@@ -477,7 +477,7 @@ Expected: BUILD SUCCESSFUL
 **Step 4: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/onboarding/AuthScreen.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/onboarding/AuthScreen.kt
 git commit -m "feat: add Google sign-in button to auth screen"
 ```
 

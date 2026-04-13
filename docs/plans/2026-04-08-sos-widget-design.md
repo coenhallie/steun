@@ -28,9 +28,9 @@ Matches the existing in-app `SosButton` component exactly:
 
 | File | Purpose |
 |------|---------|
-| `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SosWidget.kt` | `GlanceAppWidget` — widget UI |
-| `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SosWidgetReceiver.kt` | `GlanceAppWidgetReceiver` — system entry point |
-| `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SendSosAction.kt` | `ActionCallback` — handles tap |
+| `composeApp/src/androidMain/kotlin/com/steun/widget/SosWidget.kt` | `GlanceAppWidget` — widget UI |
+| `composeApp/src/androidMain/kotlin/com/steun/widget/SosWidgetReceiver.kt` | `GlanceAppWidgetReceiver` — system entry point |
+| `composeApp/src/androidMain/kotlin/com/steun/widget/SendSosAction.kt` | `ActionCallback` — handles tap |
 | `composeApp/src/androidMain/res/xml/sos_widget_info.xml` | Widget metadata (size, preview) |
 
 ### Modified files
@@ -40,7 +40,7 @@ Matches the existing in-app `SosButton` component exactly:
 | `gradle/libs.versions.toml` | Add `glance = "1.1.1"` + library entries |
 | `composeApp/build.gradle.kts` | Add Glance dependencies to `androidMain` |
 | `composeApp/src/androidMain/AndroidManifest.xml` | Add `<receiver>` for `SosWidgetReceiver` |
-| `composeApp/src/androidMain/kotlin/com/gamblechat/MainActivity.kt` | Handle `OPEN_SOS` intent extra |
+| `composeApp/src/androidMain/kotlin/com/steun/MainActivity.kt` | Handle `OPEN_SOS` intent extra |
 
 ### Tap flow
 
@@ -67,13 +67,13 @@ Matches the existing in-app `SosButton` component exactly:
 
 | File | Change |
 |------|--------|
-| `iosApp/iosApp/iOSApp.swift` | Handle `gamblechat://sos` deep link |
-| `iosApp/iosApp/Info.plist` | Register `gamblechat://` URL scheme |
+| `iosApp/iosApp/iOSApp.swift` | Handle `steun://sos` deep link |
+| `iosApp/iosApp/Info.plist` | Register `steun://` URL scheme |
 
 ### Tap flow
 
 1. User taps widget, `SendSosIntent` fires
-2. Intent opens `gamblechat://sos` deep link
+2. Intent opens `steun://sos` deep link
 3. Main app receives URL, triggers `SendCravingAlertUseCase` via shared KMP code
 4. Navigates to `SosFindingScreen`
 5. If not authenticated, lands on login screen
@@ -82,7 +82,7 @@ Matches the existing in-app `SosButton` component exactly:
 
 1. Add Widget Extension target (iOS 17+ deployment target)
 2. Add source files to the widget target
-3. Register `gamblechat://` URL scheme in main app target
+3. Register `steun://` URL scheme in main app target
 4. No App Group needed — widget delegates to the main app
 
 ## Decisions

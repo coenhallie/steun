@@ -38,9 +38,9 @@ git commit -m "feat: add sos_default_message column to users table"
 ### Task 2: Data layer — User model + UserService + UserRepository
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/model/User.kt`
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/UserService.kt`
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/repository/UserRepository.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/model/User.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/UserService.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/repository/UserRepository.kt`
 
 **Step 1: Add field to User data class**
 
@@ -75,9 +75,9 @@ suspend fun updateSosDefaultMessage(userId: String, message: String?) {
 **Step 4: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/model/User.kt \
-      shared/src/commonMain/kotlin/com/gamblechat/data/remote/UserService.kt \
-      shared/src/commonMain/kotlin/com/gamblechat/data/repository/UserRepository.kt
+git add shared/src/commonMain/kotlin/com/steun/data/model/User.kt \
+      shared/src/commonMain/kotlin/com/steun/data/remote/UserService.kt \
+      shared/src/commonMain/kotlin/com/steun/data/repository/UserRepository.kt
 git commit -m "feat: add sosDefaultMessage to User model, service, and repository"
 ```
 
@@ -86,7 +86,7 @@ git commit -m "feat: add sosDefaultMessage to User model, service, and repositor
 ### Task 3: Localization — add string keys
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/localization/Localization.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/localization/Localization.kt`
 
 **Step 1: Add fields to AppStrings**
 
@@ -124,7 +124,7 @@ profileSosMessagePlaceholder = "E.g. Please call me at +31 6 1234 5678",
 **Step 4: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/localization/Localization.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/localization/Localization.kt
 git commit -m "feat: add SOS message localization strings (NL + EN)"
 ```
 
@@ -133,7 +133,7 @@ git commit -m "feat: add SOS message localization strings (NL + EN)"
 ### Task 4: ProfileScreenModel — add SOS message editing logic
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreenModel.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreenModel.kt`
 
 **Step 1: Add state fields to ProfileState**
 
@@ -188,7 +188,7 @@ fun saveSosMessage() {
 **Step 3: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreenModel.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreenModel.kt
 git commit -m "feat: add SOS message editing state and save logic to ProfileScreenModel"
 ```
 
@@ -197,7 +197,7 @@ git commit -m "feat: add SOS message editing state and save logic to ProfileScre
 ### Task 5: ProfileScreen UI — add SOS Message section
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt`
 
 **Step 1: Add the SOS Message section**
 
@@ -299,7 +299,7 @@ Spacer(modifier = Modifier.height(32.dp))
 **Step 2: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt
 git commit -m "feat: add SOS message section to ProfileScreen"
 ```
 
@@ -308,7 +308,7 @@ git commit -m "feat: add SOS message section to ProfileScreen"
 ### Task 6: HomeScreen — use saved SOS message
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/home/HomeScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/home/HomeScreen.kt`
 
 **Step 1: Update the SOS button click handler**
 
@@ -345,7 +345,7 @@ SosButton(
 **Step 2: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/home/HomeScreen.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/home/HomeScreen.kt
 git commit -m "feat: use saved SOS default message on HomeScreen"
 ```
 

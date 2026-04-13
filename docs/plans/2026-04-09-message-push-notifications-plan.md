@@ -196,7 +196,7 @@ git commit -m "feat: add notify-message edge function for chat push notification
 ### Task 2: Add fire-and-forget notification call to MessageService
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/MessageService.kt:25-36`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/MessageService.kt:25-36`
 
 **Step 1: Add the notification method and call it after sending**
 
@@ -253,7 +253,7 @@ suspend fun sendMessage(chatType: String, chatId: String, senderId: String, cont
 **Step 2: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/remote/MessageService.kt
+git add shared/src/commonMain/kotlin/com/steun/data/remote/MessageService.kt
 git commit -m "feat: fire-and-forget push notification after sending chat message"
 ```
 
@@ -262,9 +262,9 @@ git commit -m "feat: fire-and-forget push notification after sending chat messag
 ### Task 3: Add `chat_message` type to notification click handlers
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/navigation/NavigationEvents.kt`
-- Modify: `composeApp/src/androidMain/kotlin/com/gamblechat/notification/SosNotificationClickHandler.kt`
-- Modify: `composeApp/src/iosMain/kotlin/com/gamblechat/notification/SosNotificationClickHandler.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/navigation/NavigationEvents.kt`
+- Modify: `composeApp/src/androidMain/kotlin/com/steun/notification/SosNotificationClickHandler.kt`
+- Modify: `composeApp/src/iosMain/kotlin/com/steun/notification/SosNotificationClickHandler.kt`
 
 **Step 1: Add OpenChat navigation event**
 
@@ -288,7 +288,7 @@ fun emitOpenChat(chatType: String, chatId: String, otherUsername: String) {
 
 **Step 2: Handle `chat_message` type in Android click handler**
 
-In `composeApp/src/androidMain/kotlin/com/gamblechat/notification/SosNotificationClickHandler.kt`, add handling for the new type:
+In `composeApp/src/androidMain/kotlin/com/steun/notification/SosNotificationClickHandler.kt`, add handling for the new type:
 
 ```kotlin
 class SosNotificationClickHandler : INotificationClickListener {
@@ -315,7 +315,7 @@ class SosNotificationClickHandler : INotificationClickListener {
 
 **Step 3: Handle `chat_message` type in iOS click handler**
 
-In `composeApp/src/iosMain/kotlin/com/gamblechat/notification/SosNotificationClickHandler.kt`:
+In `composeApp/src/iosMain/kotlin/com/steun/notification/SosNotificationClickHandler.kt`:
 
 ```kotlin
 object SosNotificationClickHandler {
@@ -341,14 +341,14 @@ object SosNotificationClickHandler {
 
 **Step 4: Handle `OpenChat` event in navigation**
 
-In the navigator (`composeApp/src/commonMain/kotlin/com/gamblechat/ui/navigation/AppNavigator.kt` or wherever `NavigationEvent.OpenSosChat` is handled), add a case for `NavigationEvent.OpenChat` that navigates to `ChatScreen` with the provided `chatType`, `chatId`, and `otherUsername`. This should follow the exact same pattern already used for `OpenSosChat`.
+In the navigator (`composeApp/src/commonMain/kotlin/com/steun/ui/navigation/AppNavigator.kt` or wherever `NavigationEvent.OpenSosChat` is handled), add a case for `NavigationEvent.OpenChat` that navigates to `ChatScreen` with the provided `chatType`, `chatId`, and `otherUsername`. This should follow the exact same pattern already used for `OpenSosChat`.
 
 **Step 5: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/navigation/NavigationEvents.kt \
-       composeApp/src/androidMain/kotlin/com/gamblechat/notification/SosNotificationClickHandler.kt \
-       composeApp/src/iosMain/kotlin/com/gamblechat/notification/SosNotificationClickHandler.kt \
-       composeApp/src/commonMain/kotlin/com/gamblechat/ui/navigation/AppNavigator.kt
+git add composeApp/src/commonMain/kotlin/com/steun/navigation/NavigationEvents.kt \
+       composeApp/src/androidMain/kotlin/com/steun/notification/SosNotificationClickHandler.kt \
+       composeApp/src/iosMain/kotlin/com/steun/notification/SosNotificationClickHandler.kt \
+       composeApp/src/commonMain/kotlin/com/steun/ui/navigation/AppNavigator.kt
 git commit -m "feat: handle chat_message notification clicks for both platforms"
 ```

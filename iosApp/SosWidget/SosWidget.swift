@@ -44,7 +44,7 @@ struct SosWidgetEntryView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(16)
-        .widgetURL(URL(string: "gamblechat://sos"))
+        .widgetURL(URL(string: "steun://sos"))
         .containerBackground(for: .widget) {
             Color(red: 0x8F / 255.0, green: 0x4C / 255.0, blue: 0x35 / 255.0)
         }

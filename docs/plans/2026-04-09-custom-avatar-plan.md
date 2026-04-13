@@ -66,7 +66,7 @@ git commit -m "deps: add peekaboo image picker and supabase storage"
 ### Task 2: Install Supabase Storage Plugin
 
 **Files:**
-- Modify: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/SupabaseProvider.kt`
+- Modify: `shared/src/commonMain/kotlin/com/steun/data/remote/SupabaseProvider.kt`
 
 **Step 1: Add Storage import and install**
 
@@ -90,7 +90,7 @@ Expected: BUILD SUCCESSFUL
 **Step 3: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/remote/SupabaseProvider.kt
+git add shared/src/commonMain/kotlin/com/steun/data/remote/SupabaseProvider.kt
 git commit -m "feat: install Supabase Storage plugin"
 ```
 
@@ -155,12 +155,12 @@ git commit -m "feat: add avatars storage bucket with RLS policies"
 ### Task 4: Create AvatarUploadService
 
 **Files:**
-- Create: `shared/src/commonMain/kotlin/com/gamblechat/data/remote/AvatarService.kt`
+- Create: `shared/src/commonMain/kotlin/com/steun/data/remote/AvatarService.kt`
 
 **Step 1: Write the avatar upload service**
 
 ```kotlin
-package com.gamblechat.data.remote
+package com.steun.data.remote
 
 import io.github.jan.supabase.storage.storage
 
@@ -183,10 +183,10 @@ class AvatarService {
 
 **Step 2: Register in Koin**
 
-In `shared/src/commonMain/kotlin/com/gamblechat/di/SharedModule.kt`, add import:
+In `shared/src/commonMain/kotlin/com/steun/di/SharedModule.kt`, add import:
 
 ```kotlin
-import com.gamblechat.data.remote.AvatarService
+import com.steun.data.remote.AvatarService
 ```
 
 Add in the module block, after the existing services:
@@ -197,7 +197,7 @@ singleOf(::AvatarService)
 
 **Step 3: Add repository method**
 
-In `shared/src/commonMain/kotlin/com/gamblechat/data/repository/UserRepository.kt`, add `AvatarService` as a constructor parameter and an upload method:
+In `shared/src/commonMain/kotlin/com/steun/data/repository/UserRepository.kt`, add `AvatarService` as a constructor parameter and an upload method:
 
 ```kotlin
 class UserRepository(
@@ -222,9 +222,9 @@ Expected: BUILD SUCCESSFUL
 **Step 5: Commit**
 
 ```bash
-git add shared/src/commonMain/kotlin/com/gamblechat/data/remote/AvatarService.kt \
-        shared/src/commonMain/kotlin/com/gamblechat/di/SharedModule.kt \
-        shared/src/commonMain/kotlin/com/gamblechat/data/repository/UserRepository.kt
+git add shared/src/commonMain/kotlin/com/steun/data/remote/AvatarService.kt \
+        shared/src/commonMain/kotlin/com/steun/di/SharedModule.kt \
+        shared/src/commonMain/kotlin/com/steun/data/repository/UserRepository.kt
 git commit -m "feat: add AvatarService for uploading to Supabase Storage"
 ```
 
@@ -233,12 +233,12 @@ git commit -m "feat: add AvatarService for uploading to Supabase Storage"
 ### Task 5: Create Shared AvatarImage Composable
 
 **Files:**
-- Create: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/components/AvatarImage.kt`
+- Create: `composeApp/src/commonMain/kotlin/com/steun/ui/components/AvatarImage.kt`
 
 **Step 1: Write the composable**
 
 ```kotlin
-package com.gamblechat.ui.components
+package com.steun.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -259,7 +259,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.gamblechat.ui.theme.SurfaceContainer
+import com.steun.ui.theme.SurfaceContainer
 
 @Composable
 fun AvatarImage(
@@ -332,7 +332,7 @@ Expected: BUILD SUCCESSFUL
 **Step 3: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/components/AvatarImage.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/components/AvatarImage.kt
 git commit -m "feat: add shared AvatarImage composable with initials fallback"
 ```
 
@@ -341,8 +341,8 @@ git commit -m "feat: add shared AvatarImage composable with initials fallback"
 ### Task 6: Wire Up Profile Screen — Image Picker + Upload
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreenModel.kt`
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreenModel.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt`
 
 **Step 1: Add upload logic to ProfileScreenModel**
 
@@ -385,7 +385,7 @@ Replace the avatar Box (lines 125-155) with the peekaboo picker and `AvatarImage
 Add imports at top of ProfileScreen.kt:
 
 ```kotlin
-import com.gamblechat.ui.components.AvatarImage
+import com.steun.ui.components.AvatarImage
 import com.onseok.peekaboo.image.picker.SelectionMode
 import com.onseok.peekaboo.image.picker.ResizeOptions
 import com.onseok.peekaboo.image.picker.rememberImagePickerLauncher
@@ -453,8 +453,8 @@ Expected: BUILD SUCCESSFUL
 **Step 4: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreenModel.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreenModel.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt
 git commit -m "feat: wire up avatar picker and upload on profile screen"
 ```
 
@@ -463,9 +463,9 @@ git commit -m "feat: wire up avatar picker and upload on profile screen"
 ### Task 7: Replace Top Navigation Bar Avatar (All 3 Screens)
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/home/HomeScreen.kt`
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatListScreen.kt`
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/home/HomeScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatListScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt`
 
 The top bar on all three screens currently shows a heart icon in a 36dp circle. Replace with `AvatarImage` showing the current user's avatar.
 
@@ -475,16 +475,16 @@ HomeScreen currently has no screen model. Add a parameter or use Koin to get the
 
 Create a minimal HomeScreenModel or load user info directly. Since the other screens already use screen models, create one:
 
-Create `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/home/HomeScreenModel.kt`:
+Create `composeApp/src/commonMain/kotlin/com/steun/ui/screens/home/HomeScreenModel.kt`:
 
 ```kotlin
-package com.gamblechat.ui.screens.home
+package com.steun.ui.screens.home
 
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
-import com.gamblechat.data.model.User
-import com.gamblechat.data.repository.AuthRepository
-import com.gamblechat.data.repository.UserRepository
+import com.steun.data.model.User
+import com.steun.data.repository.AuthRepository
+import com.steun.data.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -510,7 +510,7 @@ class HomeScreenModel(
 Register in `UiModule.kt`:
 
 ```kotlin
-import com.gamblechat.ui.screens.home.HomeScreenModel
+import com.steun.ui.screens.home.HomeScreenModel
 // add to module:
 factoryOf(::HomeScreenModel)
 ```
@@ -520,7 +520,7 @@ factoryOf(::HomeScreenModel)
 In `HomeScreen.kt`, add imports and inject the screen model:
 
 ```kotlin
-import com.gamblechat.ui.components.AvatarImage
+import com.steun.ui.components.AvatarImage
 import org.koin.compose.koinInject
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -555,10 +555,10 @@ In `ChatListScreen.kt`, replace the heart icon (lines 82-96) the same way as Hom
 
 **Pragmatic approach:** Since all 3 screens need the current user's avatar, and the profile screen already has it, the cleanest option is to extract the top bar into a shared composable that loads the current user.
 
-Create `composeApp/src/commonMain/kotlin/com/gamblechat/ui/components/TopBar.kt`:
+Create `composeApp/src/commonMain/kotlin/com/steun/ui/components/TopBar.kt`:
 
 ```kotlin
-package com.gamblechat.ui.components
+package com.steun.ui.components
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -573,15 +573,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gamblechat.data.model.User
-import com.gamblechat.data.repository.AuthRepository
-import com.gamblechat.data.repository.UserRepository
+import com.steun.data.model.User
+import com.steun.data.repository.AuthRepository
+import com.steun.data.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.koin.compose.koinInject
 
 @Composable
-fun GambleChatTopBar(
+fun SteunTopBar(
     avatarUrl: String?,
     nickname: String?,
 ) {
@@ -590,7 +590,7 @@ fun GambleChatTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "GambleChat",
+            text = "Steun",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Normal,
@@ -606,7 +606,7 @@ fun GambleChatTopBar(
 }
 ```
 
-Then in each screen, replace the top bar Row with `GambleChatTopBar(avatarUrl, nickname)`.
+Then in each screen, replace the top bar Row with `SteunTopBar(avatarUrl, nickname)`.
 
 For HomeScreen: use the HomeScreenModel.
 For ChatListScreen: add user loading to ChatListScreenModel.
@@ -614,11 +614,11 @@ For ProfileScreen: already has `user` in state.
 
 **Step 4: Update ChatListScreen**
 
-Add user info to the ChatListScreenModel state and load it. In `ChatListScreen.kt`, replace the top bar with `GambleChatTopBar`.
+Add user info to the ChatListScreenModel state and load it. In `ChatListScreen.kt`, replace the top bar with `SteunTopBar`.
 
 **Step 5: Update ProfileScreen**
 
-Replace the top bar with `GambleChatTopBar(user?.avatarUrl, user?.username)`.
+Replace the top bar with `SteunTopBar(user?.avatarUrl, user?.username)`.
 
 **Step 6: Verify it compiles**
 
@@ -628,12 +628,12 @@ Expected: BUILD SUCCESSFUL
 **Step 7: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/components/TopBar.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/home/HomeScreenModel.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/home/HomeScreen.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatListScreen.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/di/UiModule.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/components/TopBar.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/screens/home/HomeScreenModel.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/screens/home/HomeScreen.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatListScreen.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/di/UiModule.kt
 git commit -m "feat: replace nav bar heart icon with user avatar on all screens"
 ```
 
@@ -642,8 +642,8 @@ git commit -m "feat: replace nav bar heart icon with user avatar on all screens"
 ### Task 8: Show Other User's Avatar in Chat List + Chat Screen
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatListScreen.kt`
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatListScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatScreen.kt`
 
 **Step 1: Update ChatListItemCard to use AvatarImage**
 
@@ -732,8 +732,8 @@ Expected: BUILD SUCCESSFUL
 **Step 6: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatListScreen.kt \
-        composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/chat/ChatScreen.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatListScreen.kt \
+        composeApp/src/commonMain/kotlin/com/steun/ui/screens/chat/ChatScreen.kt
 git commit -m "feat: show other user's avatar in chat list and chat screen"
 ```
 

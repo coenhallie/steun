@@ -194,6 +194,7 @@ fun ChatListScreen() {
                             ChatListItemCard(
                                 item = chat,
                                 onClick = {
+                                    screenModel.markChatAsRead(chat.chatId, chat.chatType)
                                     navigator.push(
                                         ChatScreen(
                                             chatId = chat.chatId,

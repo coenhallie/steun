@@ -1,4 +1,4 @@
-rootProject.name = "GambleChat"
+rootProject.name = "Steun"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

@@ -147,13 +147,14 @@ serve(async (req) => {
             chat_id,
             other_username: senderName,
           },
+          android_group: `chat_${chat_id}`,
+          thread_id: `chat_${chat_id}`,
+          collapse_id: `msg_${chat_id}_${recipientId}`,
         }),
       });
 
-      if (!pushResponse.ok) {
-        const body = await pushResponse.text();
-        console.error(`OneSignal API error (${pushResponse.status}):`, body);
-      }
+      const responseBody = await pushResponse.text();
+      console.log(`OneSignal response (${pushResponse.status}):`, responseBody);
     } catch (err) {
       console.error(`Push notification failed for ${recipientId}:`, err);
     }

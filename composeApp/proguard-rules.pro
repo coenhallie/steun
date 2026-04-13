@@ -1,5 +1,5 @@
 # Keep Supabase models
--keep class com.gamblechat.data.model.** { *; }
+-keep class com.steun.data.model.** { *; }
 
 # Keep Kotlinx Serialization
 -keepattributes *Annotation*, InnerClasses

@@ -1,4 +1,4 @@
--- GambleChat Initial Schema
+-- Steun Initial Schema
 -- Run this in Supabase SQL Editor
 
 -- Users table

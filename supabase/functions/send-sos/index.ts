@@ -162,6 +162,12 @@ serve(async (req) => {
     const oneSignalAppId = Deno.env.get("ONESIGNAL_APP_ID");
     const oneSignalApiKey = Deno.env.get("ONESIGNAL_API_KEY");
 
+    const debugInfo: Record<string, unknown> = {
+      hasAppId: !!oneSignalAppId,
+      hasApiKey: !!oneSignalApiKey,
+      helperCount: chats.length,
+    };
+
     if (oneSignalAppId && oneSignalApiKey) {
       // Build per-helper notifications so each gets their specific chat_id
       const notificationPromises = chats.map(
@@ -187,7 +193,13 @@ serve(async (req) => {
                 chat_id: chat.id,
                 other_username: senderProfile?.username || "Someone",
               },
+              android_group: `sos_${session.id}`,
+              thread_id: `sos_${session.id}`,
+              collapse_id: `sos_${chat.id}`,
             }),
+          }).then(async (res) => {
+            const body = await res.text();
+            debugInfo[`onesignal_${chat.helper_id.substring(0, 8)}`] = { status: res.status, body };
           }).catch((err: Error) => {
             console.error(
               `Push notification failed for helper ${chat.helper_id}:`,
@@ -196,7 +208,10 @@ serve(async (req) => {
           })
       );
 
-      await Promise.allSettled(notificationPromises);
+      const results = await Promise.allSettled(notificationPromises);
+      debugInfo.notificationResults = results.map((r) => r.status);
+    } else {
+      debugInfo.skipped = "missing OneSignal credentials";
     }
 
     return new Response(
@@ -204,6 +219,7 @@ serve(async (req) => {
         sessionId: session.id,
         chatIds,
         helperCount: chatIds.length,
+        _debug: debugInfo,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );

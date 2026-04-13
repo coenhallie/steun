@@ -15,8 +15,8 @@
 4. Configure:
    - Product Name: `SosWidget`
    - Team: (your team)
-   - Organization Identifier: `com.gamblechat`
-   - Bundle Identifier: `com.gamblechat.SosWidget`
+   - Organization Identifier: `com.steun`
+   - Bundle Identifier: `com.steun.SosWidget`
    - Include Configuration App Intent: **No** (we handle it manually)
    - Include Live Activity: **No**
 5. Click Finish
@@ -46,13 +46,13 @@ This should already be in `Info.plist`, but verify:
 1. Select the main app target (iosApp)
 2. Info tab > URL Types
 3. Verify there's an entry with:
-   - Identifier: `com.gamblechat`
-   - URL Schemes: `gamblechat`
+   - Identifier: `com.steun`
+   - URL Schemes: `zelos`
 
 ### 5. Build and test
 
 1. Select the main app scheme
 2. Build and run on a simulator or device
-3. Long-press the home screen > Add Widget > Search "GambleChat"
+3. Long-press the home screen > Add Widget > Search "Steun"
 4. Add the SOS Support widget
 5. Tap the widget — it should open the app and navigate to the SOS finding screen

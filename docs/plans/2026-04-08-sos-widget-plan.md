@@ -4,7 +4,7 @@
 
 **Goal:** Add an SOS home screen widget to Android (Glance) and iOS (WidgetKit) that opens the app's SOS finding flow with one tap.
 
-**Architecture:** The widget on both platforms opens the main app and triggers navigation to `SosFindingScreen(message = "I'm having a craving", quickTag = "Craving")`. On Android, this is done via an intent extra on `MainActivity`. On iOS, this is done via a `gamblechat://sos` deep link. A new `NavigationEvent.OpenSosFinding` event bridges the platform layer to the shared navigation system.
+**Architecture:** The widget on both platforms opens the main app and triggers navigation to `SosFindingScreen(message = "I'm having a craving", quickTag = "Craving")`. On Android, this is done via an intent extra on `MainActivity`. On iOS, this is done via a `steun://sos` deep link. A new `NavigationEvent.OpenSosFinding` event bridges the platform layer to the shared navigation system.
 
 **Tech Stack:** Jetpack Glance 1.1.1 (Android), WidgetKit + SwiftUI + App Intents (iOS 17+), Kotlin Multiplatform shared navigation events.
 
@@ -43,7 +43,7 @@ implementation(libs.androidx.glance.appwidget)
 
 **Step 3: Verify project syncs**
 
-Run: `cd /Users/coenhallie/Desktop/projects/gamblechat && ./gradlew composeApp:dependencies --configuration debugCompileClasspath | grep glance`
+Run: `cd /Users/coenhallie/Desktop/projects/zelos && ./gradlew composeApp:dependencies --configuration debugCompileClasspath | grep glance`
 
 Expected: Lines showing `androidx.glance:glance:1.1.1` and `androidx.glance:glance-appwidget:1.1.1`
 
@@ -61,8 +61,8 @@ git commit -m "feat: add Jetpack Glance dependencies for SOS widget"
 The widget needs to trigger navigation to `SosFindingScreen` from outside the Compose tree. Extend the existing `NavigationEvents` system.
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/navigation/NavigationEvents.kt`
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/navigation/AppNavigator.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/navigation/NavigationEvents.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/navigation/AppNavigator.kt`
 
 **Step 1: Add the new event type**
 
@@ -101,19 +101,19 @@ is NavigationEvent.OpenSosFinding -> {
 Add the missing import at the top of the file:
 
 ```kotlin
-import com.gamblechat.ui.screens.sos.SosFindingScreen
+import com.steun.ui.screens.sos.SosFindingScreen
 ```
 
 **Step 3: Verify the project compiles**
 
-Run: `cd /Users/coenhallie/Desktop/projects/gamblechat && ./gradlew composeApp:compileKotlinAndroid`
+Run: `cd /Users/coenhallie/Desktop/projects/zelos && ./gradlew composeApp:compileKotlinAndroid`
 
 Expected: BUILD SUCCESSFUL
 
 **Step 4: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/navigation/NavigationEvents.kt composeApp/src/commonMain/kotlin/com/gamblechat/ui/navigation/AppNavigator.kt
+git add composeApp/src/commonMain/kotlin/com/steun/navigation/NavigationEvents.kt composeApp/src/commonMain/kotlin/com/steun/ui/navigation/AppNavigator.kt
 git commit -m "feat: add OpenSosFinding navigation event for widget integration"
 ```
 
@@ -124,14 +124,14 @@ git commit -m "feat: add OpenSosFinding navigation event for widget integration"
 When the widget launches `MainActivity` with an `OPEN_SOS` extra, emit the navigation event.
 
 **Files:**
-- Modify: `composeApp/src/androidMain/kotlin/com/gamblechat/MainActivity.kt`
+- Modify: `composeApp/src/androidMain/kotlin/com/steun/MainActivity.kt`
 
 **Step 1: Handle the intent extra in onCreate and onNewIntent**
 
 Replace the entire `MainActivity.kt` with:
 
 ```kotlin
-package com.gamblechat
+package com.steun
 
 import android.Manifest
 import android.content.Intent
@@ -143,8 +143,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import com.gamblechat.navigation.NavigationEvents
-import com.gamblechat.ui.App
+import com.steun.navigation.NavigationEvents
+import com.steun.ui.App
 
 class MainActivity : ComponentActivity() {
 
@@ -195,14 +195,14 @@ class MainActivity : ComponentActivity() {
 
 **Step 2: Verify the project compiles**
 
-Run: `cd /Users/coenhallie/Desktop/projects/gamblechat && ./gradlew composeApp:compileKotlinAndroid`
+Run: `cd /Users/coenhallie/Desktop/projects/zelos && ./gradlew composeApp:compileKotlinAndroid`
 
 Expected: BUILD SUCCESSFUL
 
 **Step 3: Commit**
 
 ```bash
-git add composeApp/src/androidMain/kotlin/com/gamblechat/MainActivity.kt
+git add composeApp/src/androidMain/kotlin/com/steun/MainActivity.kt
 git commit -m "feat: handle OPEN_SOS intent extra in MainActivity"
 ```
 
@@ -211,8 +211,8 @@ git commit -m "feat: handle OPEN_SOS intent extra in MainActivity"
 ### Task 4: Create the Android Glance widget
 
 **Files:**
-- Create: `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SosWidget.kt`
-- Create: `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SosWidgetReceiver.kt`
+- Create: `composeApp/src/androidMain/kotlin/com/steun/widget/SosWidget.kt`
+- Create: `composeApp/src/androidMain/kotlin/com/steun/widget/SosWidgetReceiver.kt`
 - Create: `composeApp/src/androidMain/res/xml/sos_widget_info.xml`
 - Modify: `composeApp/src/androidMain/AndroidManifest.xml`
 
@@ -248,10 +248,10 @@ Create `composeApp/src/androidMain/res/values/strings.xml`:
 
 **Step 3: Create the GlanceAppWidget**
 
-Create `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SosWidget.kt`:
+Create `composeApp/src/androidMain/kotlin/com/steun/widget/SosWidget.kt`:
 
 ```kotlin
-package com.gamblechat.widget
+package com.steun.widget
 
 import android.content.Context
 import android.content.Intent
@@ -275,7 +275,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.GlanceTheme
-import com.gamblechat.MainActivity
+import com.steun.MainActivity
 
 class SosWidget : GlanceAppWidget() {
 
@@ -339,10 +339,10 @@ class SosWidget : GlanceAppWidget() {
 
 **Step 4: Create the GlanceAppWidgetReceiver**
 
-Create `composeApp/src/androidMain/kotlin/com/gamblechat/widget/SosWidgetReceiver.kt`:
+Create `composeApp/src/androidMain/kotlin/com/steun/widget/SosWidgetReceiver.kt`:
 
 ```kotlin
-package com.gamblechat.widget
+package com.steun.widget
 
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -371,7 +371,7 @@ Add inside the `<application>` tag in `composeApp/src/androidMain/AndroidManifes
 
 **Step 6: Verify the project compiles**
 
-Run: `cd /Users/coenhallie/Desktop/projects/gamblechat && ./gradlew composeApp:assembleDebug`
+Run: `cd /Users/coenhallie/Desktop/projects/zelos && ./gradlew composeApp:assembleDebug`
 
 Expected: BUILD SUCCESSFUL
 
@@ -383,7 +383,7 @@ If there are compile errors in `SosWidget.kt` related to Glance API (e.g., `clic
 **Step 7: Commit**
 
 ```bash
-git add composeApp/src/androidMain/kotlin/com/gamblechat/widget/ composeApp/src/androidMain/res/xml/sos_widget_info.xml composeApp/src/androidMain/res/values/strings.xml composeApp/src/androidMain/AndroidManifest.xml
+git add composeApp/src/androidMain/kotlin/com/steun/widget/ composeApp/src/androidMain/res/xml/sos_widget_info.xml composeApp/src/androidMain/res/values/strings.xml composeApp/src/androidMain/AndroidManifest.xml
 git commit -m "feat: add Android SOS home screen widget with Glance"
 ```
 
@@ -496,7 +496,7 @@ import Foundation
 
 struct SendSosIntent: AppIntent {
     static var title: LocalizedStringResource = "Send SOS"
-    static var description = IntentDescription("Opens GambleChat and sends an SOS alert")
+    static var description = IntentDescription("Opens Zelos and sends an SOS alert")
     static var openAppWhenRun: Bool = true
 
     func perform() async throws -> some IntentResult {
@@ -542,7 +542,7 @@ Replace `iosApp/iosApp/Info.plist` with:
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>GambleChat</string>
+    <string>Zelos</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -566,10 +566,10 @@ Replace `iosApp/iosApp/Info.plist` with:
         <dict>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>gamblechat</string>
+                <string>zelos</string>
             </array>
             <key>CFBundleURLName</key>
-            <string>com.gamblechat</string>
+            <string>com.steun</string>
         </dict>
     </array>
 </dict>
@@ -635,7 +635,7 @@ struct iOSApp: App {
     }
 
     private func handleDeepLink(_ url: URL) {
-        guard url.scheme == "gamblechat" else { return }
+        guard url.scheme == "steun" else { return }
 
         switch url.host {
         case "sos":
@@ -659,7 +659,7 @@ struct ContentView: UIViewControllerRepresentable {
 
 Update `iosApp/SosWidget/SosWidget.swift` — add the widget URL to the `SosWidget` configuration so tapping the widget opens the deep link:
 
-In the `SosWidget` struct's body, add `.widgetURL(URL(string: "gamblechat://sos"))` after `.supportedFamilies(...)`:
+In the `SosWidget` struct's body, add `.widgetURL(URL(string: "steun://sos"))` after `.supportedFamilies(...)`:
 
 ```swift
 struct SosWidget: Widget {
@@ -672,7 +672,7 @@ struct SosWidget: Widget {
         .configurationDisplayName("SOS Support")
         .description("Quick SOS support button for immediate help")
         .supportedFamilies([.systemSmall, .systemMedium])
-        .widgetURL(URL(string: "gamblechat://sos"))
+        .widgetURL(URL(string: "steun://sos"))
     }
 }
 ```
@@ -715,8 +715,8 @@ Create `docs/ios-widget-xcode-setup.md`:
 4. Configure:
    - Product Name: `SosWidget`
    - Team: (your team)
-   - Organization Identifier: `com.gamblechat`
-   - Bundle Identifier: `com.gamblechat.SosWidget`
+   - Organization Identifier: `com.steun`
+   - Bundle Identifier: `com.steun.SosWidget`
    - Include Configuration App Intent: **No** (we handle it manually)
    - Include Live Activity: **No**
 5. Click Finish
@@ -746,14 +746,14 @@ This should already be in `Info.plist`, but verify:
 1. Select the main app target (iosApp)
 2. Info tab > URL Types
 3. Verify there's an entry with:
-   - Identifier: `com.gamblechat`
-   - URL Schemes: `gamblechat`
+   - Identifier: `com.steun`
+   - URL Schemes: `zelos`
 
 ### 5. Build and test
 
 1. Select the main app scheme
 2. Build and run on a simulator or device
-3. Long-press the home screen > Add Widget > Search "GambleChat"
+3. Long-press the home screen > Add Widget > Search "Steun"
 4. Add the SOS Support widget
 5. Tap the widget — it should open the app and navigate to the SOS finding screen
 ```
@@ -771,7 +771,7 @@ git commit -m "docs: add iOS widget Xcode setup guide"
 
 **Step 1: Build and install the debug APK**
 
-Run: `cd /Users/coenhallie/Desktop/projects/gamblechat && ./gradlew composeApp:installDebug`
+Run: `cd /Users/coenhallie/Desktop/projects/zelos && ./gradlew composeApp:installDebug`
 
 Expected: APK installed on connected device/emulator
 
@@ -779,7 +779,7 @@ Expected: APK installed on connected device/emulator
 
 1. Long-press the home screen
 2. Tap "Widgets"
-3. Find "GambleChat" in the widget list
+3. Find "Steun" in the widget list
 4. Drag the SOS Support widget to the home screen
 5. Verify it shows the coral background with star icon, "SOS Support", and "IMMEDIATE INTERVENTION"
 

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Add custom photo avatars to GambleChat. Users can pick a photo from their gallery on the profile page. The avatar displays in the profile, top navigation bar, chat list, and chat screen. When no photo is set, a styled initials circle (first letter of nickname) is shown as fallback.
+Add custom photo avatars to Zelos. Users can pick a photo from their gallery on the profile page. The avatar displays in the profile, top navigation bar, chat list, and chat screen. When no photo is set, a styled initials circle (first letter of nickname) is shown as fallback.
 
 ## Architecture
 

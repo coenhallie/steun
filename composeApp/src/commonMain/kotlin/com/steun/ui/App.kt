@@ -1,9 +1,14 @@
 package com.steun.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +26,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.tab.CurrentTab
 import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
@@ -30,10 +38,12 @@ import com.steun.data.repository.AuthRepository
 import com.steun.data.repository.UserRepository
 import com.steun.notification.CravingAlertNotificationManager
 import com.steun.notification.OneSignalManager
+import com.steun.ui.badge.UnreadBadgeManager
 import com.steun.ui.navigation.ChatsTab
 import com.steun.ui.navigation.HomeTab
 import com.steun.ui.navigation.ProfileTab
 import com.steun.ui.navigation.TabReselection
+import com.steun.ui.screens.chat.ChatListScreenModel
 import com.steun.ui.screens.onboarding.ChooseUsernameScreen
 import com.steun.ui.screens.onboarding.WelcomeScreen
 import com.steun.navigation.NavigationEvent
@@ -120,6 +130,11 @@ fun App() {
 
 @Composable
 private fun MainApp() {
+    // Eagerly initialize ChatListScreenModel so unread counts load immediately
+    koinInject<ChatListScreenModel>()
+    val badgeManager = koinInject<UnreadBadgeManager>()
+    val totalUnread by badgeManager.totalUnread.collectAsState()
+
     TabNavigator(HomeTab) {
         val tabNavigator = LocalTabNavigator.current
 
@@ -142,12 +157,12 @@ private fun MainApp() {
                     contentColor = MaterialTheme.colorScheme.onSurface,
                 ) {
                     TabNavigationItem(HomeTab)
-                    TabNavigationItem(ChatsTab)
+                    TabNavigationItem(ChatsTab, badgeCount = totalUnread)
                     TabNavigationItem(ProfileTab)
                 }
             },
         ) { padding ->
-            Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+            Box(modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
                 CurrentTab()
             }
         }
@@ -155,7 +170,7 @@ private fun MainApp() {
 }
 
 @Composable
-private fun RowScope.TabNavigationItem(tab: Tab) {
+private fun RowScope.TabNavigationItem(tab: Tab, badgeCount: Int = 0) {
     val tabNavigator = LocalTabNavigator.current
 
     NavigationBarItem(
@@ -168,8 +183,29 @@ private fun RowScope.TabNavigationItem(tab: Tab) {
             }
         },
         icon = {
-            tab.options.icon?.let { painter ->
-                Icon(painter = painter, contentDescription = tab.options.title)
+            Box {
+                tab.options.icon?.let { painter ->
+                    Icon(painter = painter, contentDescription = tab.options.title)
+                }
+                if (badgeCount > 0) {
+                    val label = if (badgeCount > 99) "99+" else "$badgeCount"
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .offset(x = 6.dp, y = (-4).dp)
+                            .size(width = if (label.length > 1) 20.dp else 16.dp, height = 16.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.error),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = label,
+                            color = MaterialTheme.colorScheme.onError,
+                            fontSize = 10.sp,
+                            lineHeight = 10.sp,
+                        )
+                    }
+                }
             }
         },
         label = { Text(tab.options.title) },

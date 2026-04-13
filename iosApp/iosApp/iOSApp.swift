@@ -2,14 +2,13 @@ import SwiftUI
 import ComposeApp
 import OneSignalFramework
 
-let ONESIGNAL_APP_ID = "16c366eb-9286-4b10-99fe-79c88252476a"
-
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        OneSignal.initialize(ONESIGNAL_APP_ID, withLaunchOptions: launchOptions)
+        let oneSignalAppId = Bundle.main.object(forInfoDictionaryKey: "ONESIGNAL_APP_ID") as? String ?? ""
+        OneSignal.initialize(oneSignalAppId, withLaunchOptions: launchOptions)
         OneSignal.Notifications.requestPermission({ accepted in }, fallbackToSettings: true)
         OneSignal.Notifications.addClickListener(SosNotificationClickListener())
 
@@ -52,7 +51,7 @@ struct iOSApp: App {
     }
 
     private func handleDeepLink(_ url: URL) {
-        guard url.scheme == "gamblechat" else { return }
+        guard url.scheme == "steun" else { return }
 
         switch url.host {
         case "login-callback":

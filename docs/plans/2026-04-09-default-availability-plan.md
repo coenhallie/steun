@@ -72,7 +72,7 @@ git commit -m "feat: auto-create 24/7 availability on user registration"
 ### Task 2: Add localization strings for availability section
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/localization/Localization.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/localization/Localization.kt`
 
 **Step 1: Add string fields to `Strings` data class**
 
@@ -126,7 +126,7 @@ profileDaySaturday = "Saturday",
 **Step 4: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/localization/Localization.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/localization/Localization.kt
 git commit -m "feat: add availability localization strings (NL/EN)"
 ```
 
@@ -135,7 +135,7 @@ git commit -m "feat: add availability localization strings (NL/EN)"
 ### Task 3: Add toggle availability logic to ProfileScreenModel
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreenModel.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreenModel.kt`
 
 **Step 1: Add `toggleDayAvailability` method**
 
@@ -179,7 +179,7 @@ fun toggleDayAvailability(dayOfWeek: Int) {
 **Step 2: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreenModel.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreenModel.kt
 git commit -m "feat: add toggleDayAvailability to ProfileScreenModel"
 ```
 
@@ -188,7 +188,7 @@ git commit -m "feat: add toggleDayAvailability to ProfileScreenModel"
 ### Task 4: Add availability section to ProfileScreen UI
 
 **Files:**
-- Modify: `composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt`
+- Modify: `composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt`
 
 **Step 1: Add the availability section**
 
@@ -269,7 +269,7 @@ Column(
 **Step 2: Commit**
 
 ```bash
-git add composeApp/src/commonMain/kotlin/com/gamblechat/ui/screens/profile/ProfileScreen.kt
+git add composeApp/src/commonMain/kotlin/com/steun/ui/screens/profile/ProfileScreen.kt
 git commit -m "feat: add availability day toggles to profile screen"
 ```
 
